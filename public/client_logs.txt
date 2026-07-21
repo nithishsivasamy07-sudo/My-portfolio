@@ -1,0 +1,231 @@
+[2026-07-20T17:08:47.517Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:08:47.550Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:08:47.569Z] {"msg":"Card material name: base"}
+[2026-07-20T17:08:47.590Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:08:47.608Z] {"msg":"Card material name: base"}
+[2026-07-20T17:08:47.629Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:15:11.752Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:15:11.776Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:15:11.802Z] {"msg":"Card material name: base"}
+[2026-07-20T17:15:11.840Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:15:11.869Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:15:11.899Z] {"msg":"Card material name: base"}
+[2026-07-20T17:15:11.924Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:15:11.949Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:15:12.031Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:15:12.061Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:15:12.088Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:15:12.114Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:17:27.547Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:17:27.573Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:17:27.598Z] {"msg":"Card material name: base"}
+[2026-07-20T17:17:27.622Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:17:27.643Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:17:27.668Z] {"msg":"Card material name: base"}
+[2026-07-20T17:17:27.713Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:17:27.742Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:17:27.776Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:17:27.797Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:17:27.820Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:17:27.846Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:18:29.403Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:18:29.434Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:18:29.464Z] {"msg":"Card material name: base"}
+[2026-07-20T17:18:29.534Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:18:29.556Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:18:29.586Z] {"msg":"Card material name: base"}
+[2026-07-20T17:18:29.626Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:18:29.746Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:18:29.801Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:18:29.824Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:18:29.850Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:18:29.879Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:19:33.619Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:19:33.647Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:19:33.677Z] {"msg":"Card material name: base"}
+[2026-07-20T17:19:33.710Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:19:33.735Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:19:33.765Z] {"msg":"Card material name: base"}
+[2026-07-20T17:19:33.890Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:19:33.908Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:19:34.047Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:19:34.076Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:19:34.108Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:19:34.134Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:21:49.152Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:21:49.219Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:21:49.245Z] {"msg":"Card material name: base"}
+[2026-07-20T17:21:49.275Z] {"msg":"Directly mutated original material map image to canvas element."}
+[2026-07-20T17:21:49.312Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:21:49.343Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:21:49.365Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:22:40.281Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:22:40.311Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:22:40.341Z] {"msg":"Card material name: base"}
+[2026-07-20T17:22:40.443Z] {"msg":"Directly mutated original material map image to canvas element."}
+[2026-07-20T17:22:40.496Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:22:40.526Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:22:40.555Z] {"msg":"Card material name: base"}
+[2026-07-20T17:22:40.576Z] {"msg":"Directly mutated original material map image to canvas element."}
+[2026-07-20T17:22:40.608Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:22:40.635Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:22:40.716Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:22:40.744Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:22:40.771Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:22:40.803Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:23:06.052Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:23:06.097Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:23:06.131Z] {"msg":"Card material name: base"}
+[2026-07-20T17:23:06.169Z] {"msg":"Directly mutated original material map image to canvas element."}
+[2026-07-20T17:23:06.246Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:23:06.280Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:23:06.325Z] {"msg":"Card material name: base"}
+[2026-07-20T17:23:06.358Z] {"msg":"Directly mutated original material map image to canvas element."}
+[2026-07-20T17:23:06.387Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:23:06.418Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:23:06.483Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:23:06.517Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:23:06.545Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:23:06.572Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:28:27.620Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:28:27.647Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:28:27.669Z] {"msg":"Card material name: base"}
+[2026-07-20T17:28:27.700Z] {"msg":"Mount check: canvasRef=true baseMaterialMap=true"}
+[2026-07-20T17:28:27.722Z] {"msg":"Directly mutated original material map image to canvas element."}
+[2026-07-20T17:28:27.760Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:28:27.787Z] {"msg":"Card material name: base"}
+[2026-07-20T17:28:27.812Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:28:27.837Z] {"msg":"Mount check: canvasRef=true baseMaterialMap=true"}
+[2026-07-20T17:28:27.863Z] {"msg":"Directly mutated original material map image to canvas element."}
+[2026-07-20T17:28:27.885Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:28:27.914Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:28:27.977Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:28:27.998Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:28:28.019Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:28:28.068Z] {"msg":"Both profile and logo images loaded."}
+[2026-07-20T17:29:29.693Z] {"msg":"Directly mutated target material map image to canvas element."}
+[2026-07-20T17:29:29.717Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:29:29.821Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:29:29.842Z] {"msg":"Both profile (PP.png) and logo images loaded."}
+[2026-07-20T17:31:40.142Z] {"msg":"Directly mutated target material map image to canvas element."}
+[2026-07-20T17:31:40.171Z] {"msg":"Directly mutated target material map image to canvas element."}
+[2026-07-20T17:31:40.326Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:31:40.347Z] {"msg":"Image load progress: 1/2"}
+[2026-07-20T17:31:40.372Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:31:40.395Z] {"msg":"Both profile (PP.png) and logo images loaded."}
+[2026-07-20T17:31:40.414Z] {"msg":"Image load progress: 2/2"}
+[2026-07-20T17:31:40.437Z] {"msg":"Both profile (PP.png) and logo images loaded."}
+[2026-07-20T17:39:45.752Z] {"msg":"Directly mutated target material map image to canvas element."}
+[2026-07-20T17:39:45.782Z] {"msg":"Directly mutated target material map image to canvas element."}
+[2026-07-20T17:39:45.868Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:39:45.890Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:41:55.874Z] {"msg":"Directly mutated target material map image to canvas element."}
+[2026-07-20T17:41:55.900Z] {"msg":"Directly mutated target material map image to canvas element."}
+[2026-07-20T17:41:55.995Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:41:56.016Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:43:38.489Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:43:57.915Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:43:57.935Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:44:29.508Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:44:29.525Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:44:54.749Z] {"msg":"card_face.jpg loaded successfully inside useEffect."}
+[2026-07-20T17:45:21.547Z] {"msg":"card_face.jpg loaded successfully inside useEffect."}
+[2026-07-20T17:45:21.567Z] {"msg":"card_face.jpg loaded successfully inside useEffect."}
+[2026-07-20T17:46:37.870Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:46:37.898Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:46:37.941Z] {"msg":"Card material name: base"}
+[2026-07-20T17:46:37.968Z] {"msg":"Original base map:  type=1009 format=1023 colorSpace=srgb flipY=false"}
+[2026-07-20T17:46:37.992Z] {"msg":"card_face.jpg loaded successfully inside useEffect."}
+[2026-07-20T17:47:05.501Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:47:05.524Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:47:05.547Z] {"msg":"Card material name: base"}
+[2026-07-20T17:47:05.572Z] {"msg":"Original base map:  type=1009 format=1023 colorSpace=srgb flipY=false"}
+[2026-07-20T17:47:05.599Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:47:05.630Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:47:05.654Z] {"msg":"Card material name: base"}
+[2026-07-20T17:47:05.677Z] {"msg":"Original base map:  type=1009 format=1023 colorSpace=srgb flipY=false"}
+[2026-07-20T17:47:05.702Z] {"msg":"card_face.jpg loaded successfully inside useEffect."}
+[2026-07-20T17:47:05.729Z] {"msg":"card_face.jpg loaded successfully inside useEffect."}
+[2026-07-20T17:47:30.751Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:47:30.777Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:47:30.796Z] {"msg":"Card material name: base"}
+[2026-07-20T17:47:30.829Z] {"msg":"Original base map:  type=1009 format=1023 colorSpace=srgb flipY=false"}
+[2026-07-20T17:47:30.864Z] {"msg":"GLTF NODES: AuxScene, AuxScene_1, Scene, card, clip, clamp"}
+[2026-07-20T17:47:30.888Z] {"msg":"GLTF MATERIALS: base, metal"}
+[2026-07-20T17:47:30.962Z] {"msg":"Card material name: base"}
+[2026-07-20T17:47:30.984Z] {"msg":"Original base map:  type=1009 format=1023 colorSpace=srgb flipY=false"}
+[2026-07-20T17:47:31.011Z] {"msg":"card_face.jpg loaded successfully inside useEffect."}
+[2026-07-20T17:47:31.033Z] {"msg":"card_face.jpg loaded successfully inside useEffect."}
+[2026-07-20T17:51:16.011Z] {"msg":"Successfully bound canvas to GLTF material."}
+[2026-07-20T17:51:16.040Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:51:44.690Z] {"msg":"Successfully bound canvas to GLTF material."}
+[2026-07-20T17:51:44.729Z] {"msg":"Successfully bound canvas to GLTF material."}
+[2026-07-20T17:51:45.355Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:51:45.380Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:55:35.583Z] {"msg":"Successfully bound canvas to GLTF material."}
+[2026-07-20T17:55:35.621Z] {"msg":"Successfully bound canvas to GLTF material."}
+[2026-07-20T17:55:35.653Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:55:35.675Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:56:59.224Z] {"msg":"Successfully bound canvas to GLTF material."}
+[2026-07-20T17:56:59.354Z] {"msg":"Successfully bound canvas to GLTF material."}
+[2026-07-20T17:56:59.490Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:56:59.534Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:57:01.629Z] {"msg":"Successfully bound canvas to GLTF material."}
+[2026-07-20T17:57:01.681Z] {"msg":"Successfully bound canvas to GLTF material."}
+[2026-07-20T17:57:01.775Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:57:01.802Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:57:20.728Z] {"msg":"Successfully bound canvas to GLTF material."}
+[2026-07-20T17:57:20.765Z] {"msg":"Successfully bound canvas to GLTF material."}
+[2026-07-20T17:57:20.853Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:57:20.874Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:58:28.182Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T17:58:28.207Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T17:58:28.245Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:58:28.267Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:58:34.970Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T17:58:34.995Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T17:58:35.058Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:58:35.075Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:58:54.213Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T17:58:54.258Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T17:58:54.365Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:58:54.393Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:59:04.449Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T17:59:04.478Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T17:59:04.578Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T17:59:04.601Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T18:00:00.274Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T18:00:00.298Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T18:00:16.168Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T18:00:16.192Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T18:00:31.173Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T18:00:31.201Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T18:00:31.326Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T18:00:31.348Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T18:00:42.555Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T18:00:42.581Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T18:00:42.718Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T18:00:42.738Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T18:02:10.126Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T18:02:10.153Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-20T18:02:10.277Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-20T18:02:10.299Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T07:59:15.969Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T07:59:16.017Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T07:59:17.778Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T07:59:17.807Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T08:07:25.976Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T08:14:35.655Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T08:17:58.370Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T08:21:22.240Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T08:22:08.457Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T08:22:08.482Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T08:34:18.907Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T08:34:18.943Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T08:34:19.048Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T08:34:19.071Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T08:36:34.989Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T08:36:35.017Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T08:36:35.084Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T08:36:35.112Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T09:00:26.146Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}

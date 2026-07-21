@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Compare Textures</title>
+  <style>
+    body {
+      background-color: #222;
+      color: white;
+      font-family: sans-serif;
+      margin: 20px;
+    }
+    .container {
+      display: flex;
+      gap: 20px;
+    }
+    .box {
+      border: 2px solid #555;
+      padding: 10px;
+      background: #333;
+    }
+    img {
+      border: 1px solid white;
+      max-height: 500px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Compare Textures</h1>
+  <div class="container">
+    <div class="box">
+      <h3>Original GLTF Texture (extracted_card_texture.png)</h3>
+      <img src="/assets/extracted_card_texture.png">
+    </div>
+    <div class="box">
+      <h3>Your Style Reference (card_face.jpg)</h3>
+      <img src="/assets/card_face.jpg">
+    </div>
+  </div>
+</body>
+</html>
