@@ -23,6 +23,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Nithish S", url: "https://github.com/nithishsivasamy07-sudo" }],
   creator: "Nithish S",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",

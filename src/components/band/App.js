@@ -143,6 +143,7 @@ function Band({ isMobile, maxSpeed = 50, minSpeed = 10 }) {
         new THREE.Vector3(),
         new THREE.Vector3(),
         new THREE.Vector3(),
+        new THREE.Vector3(),
       ])
   );
 
@@ -150,10 +151,10 @@ function Band({ isMobile, maxSpeed = 50, minSpeed = 10 }) {
   const [hovered, hover] = useState(false);
   const canDrag = !isMobile;
 
-  useRopeJoint(fixed, j1, [[0, 0, 0], [0, 0, 0], 1]);
-  useRopeJoint(j1, j2, [[0, 0, 0], [0, 0, 0], 1]);
-  useRopeJoint(j2, j3, [[0, 0, 0], [0, 0, 0], 1]);
-  useSphericalJoint(j3, card, [[0, 0, 0], [0, 1.45, 0]]);
+  useSphericalJoint(fixed, j1, [[0, 0, 0], [-0.4, 0, 0]]);
+  useSphericalJoint(j1, j2, [[0.4, 0, 0], [-0.4, 0, 0]]);
+  useSphericalJoint(j2, j3, [[0.4, 0, 0], [-0.4, 0, 0]]);
+  useSphericalJoint(j3, card, [[0.4, 0, 0], [0, 1.45, 0]]);
 
   // Canvas Texture state
   const imagesLoadedRef = useRef(false);
@@ -310,16 +311,27 @@ function Band({ isMobile, maxSpeed = 50, minSpeed = 10 }) {
 
       [card, j1, j2, j3, fixed].forEach((ref) => ref.current?.wakeUp());
 
-      const newX = vec.x - dragged.x;
-      let newY = vec.y - dragged.y;
-      const newZ = vec.z - dragged.z;
+      // Convert local click offset to world space based on current card rotation
+      const cardPos = card.current.translation();
+      const cardRot = card.current.rotation();
+      const cardQuat = new THREE.Quaternion(cardRot.x, cardRot.y, cardRot.z, cardRot.w);
+      const worldClickOffset = new THREE.Vector3().copy(dragged).applyQuaternion(cardQuat);
+
+      const targetX = vec.x - worldClickOffset.x;
+      let targetY = vec.y - worldClickOffset.y;
+      const targetZ = vec.z - worldClickOffset.z;
 
       const screenY = state.pointer.y;
       const limit = isMobile ? -0.1 : -0.2;
 
-      if (screenY < limit) newY = card.current.translation().y;
+      if (screenY < limit) targetY = card.current.translation().y;
 
-      card.current.setNextKinematicTranslation({ x: newX, y: newY, z: newZ });
+      // Apply dynamic velocity towards target to preserve physics solver behavior
+      const vx = (targetX - cardPos.x) * 25;
+      const vy = (targetY - cardPos.y) * 25;
+      const vz = (targetZ - cardPos.z) * 25;
+
+      card.current.setLinvel({ x: vx, y: vy, z: vz }, true);
     }
 
     if (fixed.current && j1.current && j2.current && j3.current && card.current) {
@@ -338,48 +350,39 @@ function Band({ isMobile, maxSpeed = 50, minSpeed = 10 }) {
       }
 
       if (!hasNaN) {
-        [j1, j2].forEach((ref) => {
-          const trans = ref.current.translation();
-          if (!ref.current.lerped) {
-            ref.current.lerped = new THREE.Vector3().copy(trans);
+        // Calculate the exact world position of the card clamp
+        const cardPos = card.current.translation();
+        const cardRot = card.current.rotation();
+        const localAnchor = new THREE.Vector3(0, 1.45, 0);
+        const cardQuat = new THREE.Quaternion(cardRot.x, cardRot.y, cardRot.z, cardRot.w);
+        localAnchor.applyQuaternion(cardQuat);
+        const cardAnchorWorld = new THREE.Vector3(cardPos.x, cardPos.y, cardPos.z).add(localAnchor);
+
+        // Map the 5 control points without JS lag to prevent visual stretching
+        curve.points[0].copy(cardAnchorWorld);
+        curve.points[1].copy(j3.current.translation());
+        curve.points[2].copy(j2.current.translation());
+        curve.points[3].copy(j1.current.translation());
+        curve.points[4].copy(fixed.current.translation());
+
+        if (band.current?.geometry) {
+          const geo = band.current.geometry;
+          if (!geo.computeBoundingSphereOverridden) {
+            geo.computeBoundingSphereOverridden = true;
+            geo.computeBoundingSphere = () => {
+              if (!geo.boundingSphere) {
+                geo.boundingSphere = new THREE.Sphere();
+              }
+              geo.boundingSphere.set(new THREE.Vector3(0, 0, 0), 20);
+            };
+            geo.computeBoundingBox = () => {
+              if (!geo.boundingBox) {
+                geo.boundingBox = new THREE.Box3();
+              }
+              geo.boundingBox.set(new THREE.Vector3(-20, -20, -20), new THREE.Vector3(20, 20, 20));
+            };
           }
-
-          const d = Math.max(
-            0.1,
-            Math.min(1, ref.current.lerped.distanceTo(trans))
-          );
-
-          ref.current.lerped.lerp(
-            trans,
-            delta * (minSpeed + d * (maxSpeed - minSpeed))
-          );
-        });
-
-        if (j2.current.lerped && j1.current.lerped) {
-          curve.points[0].copy(j3.current.translation());
-          curve.points[1].copy(j2.current.lerped);
-          curve.points[2].copy(j1.current.lerped);
-          curve.points[3].copy(fixed.current.translation());
-
-          if (band.current?.geometry) {
-            const geo = band.current.geometry;
-            if (!geo.computeBoundingSphereOverridden) {
-              geo.computeBoundingSphereOverridden = true;
-              geo.computeBoundingSphere = () => {
-                if (!geo.boundingSphere) {
-                  geo.boundingSphere = new THREE.Sphere();
-                }
-                geo.boundingSphere.set(new THREE.Vector3(0, 0, 0), 20);
-              };
-              geo.computeBoundingBox = () => {
-                if (!geo.boundingBox) {
-                  geo.boundingBox = new THREE.Box3();
-                }
-                geo.boundingBox.set(new THREE.Vector3(-20, -20, -20), new THREE.Vector3(20, 20, 20));
-              };
-            }
-            geo.setPoints(curve.getPoints(32));
-          }
+          geo.setPoints(curve.getPoints(32));
         }
       }
 
@@ -388,10 +391,11 @@ function Band({ isMobile, maxSpeed = 50, minSpeed = 10 }) {
       if (cardAng && cardRot && !isNaN(cardAng.x) && !isNaN(cardRot.y)) {
         ang.copy(cardAng);
         rot.copy(cardRot);
+        // Apply damping & restoring torque to X, Y, and Z axes to keep card facing camera and upright
         card.current.setAngvel({
-          x: ang.x,
+          x: ang.x - rot.x * 0.2,
           y: ang.y - rot.y * 0.25,
-          z: ang.z,
+          z: ang.z - rot.z * 0.2,
         });
       }
     }
@@ -449,15 +453,15 @@ function Band({ isMobile, maxSpeed = 50, minSpeed = 10 }) {
     <>
       <group position={[1.75, 4, 0]}>
         <RigidBody ref={fixed} {...segmentProps} type="fixed" />
-        <RigidBody position={[0.5, 0, 0]} ref={j1} {...segmentProps}><BallCollider args={[0.1]} /></RigidBody>
-        <RigidBody position={[1, 0, 0]} ref={j2} {...segmentProps}><BallCollider args={[0.1]} /></RigidBody>
-        <RigidBody position={[1.5, 0, 0]} ref={j3} {...segmentProps}><BallCollider args={[0.1]} /></RigidBody>
+        <RigidBody position={[0.4, 0, 0]} ref={j1} {...segmentProps}><BallCollider args={[0.1]} /></RigidBody>
+        <RigidBody position={[1.2, 0, 0]} ref={j2} {...segmentProps}><BallCollider args={[0.1]} /></RigidBody>
+        <RigidBody position={[2.0, 0, 0]} ref={j3} {...segmentProps}><BallCollider args={[0.1]} /></RigidBody>
 
         <RigidBody
-          position={[2, 0, 0]}
+          position={[2.4, -1.45, 0]}
           ref={card}
           {...segmentProps}
-          type={dragged ? 'kinematicPosition' : 'dynamic'}
+          type="dynamic"
         >
           <CuboidCollider args={[0.8, 1.125, 0.01]} />
 
@@ -474,11 +478,12 @@ function Band({ isMobile, maxSpeed = 50, minSpeed = 10 }) {
             onPointerDown={(e) => {
               if (!canDrag) return;
               e.target.setPointerCapture(e.pointerId);
-              drag(
-                new THREE.Vector3()
-                  .copy(e.point)
-                  .sub(vec.copy(card.current.translation()))
-              );
+              const cardPos = card.current.translation();
+              const cardRot = card.current.rotation();
+              const worldClick = new THREE.Vector3().copy(e.point);
+              const cardQuatInv = new THREE.Quaternion(cardRot.x, cardRot.y, cardRot.z, cardRot.w).invert();
+              const localClick = worldClick.clone().sub(new THREE.Vector3(cardPos.x, cardPos.y, cardPos.z)).applyQuaternion(cardQuatInv);
+              drag(localClick);
             }}
           >
             <mesh geometry={nodes.card.geometry} material={materials.base} />
