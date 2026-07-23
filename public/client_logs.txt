@@ -291,3 +291,27 @@
 [2026-07-23T08:06:38.902Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
 [2026-07-23T08:06:39.031Z] {"msg":"card_face.jpg loaded successfully."}
 [2026-07-23T08:06:39.057Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T13:40:43.615Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T13:40:43.658Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T13:40:43.685Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T13:40:43.709Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T13:41:10.785Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T13:41:10.855Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T13:41:10.920Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T13:41:10.963Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T13:44:56.821Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T13:44:56.874Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T13:44:56.996Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T13:44:57.026Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T13:48:25.618Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T13:48:25.639Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T13:48:26.246Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T13:48:26.268Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T13:55:15.020Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T13:55:15.041Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T13:55:15.110Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T13:55:15.132Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T13:59:18.598Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T13:59:18.633Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T13:59:18.683Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T13:59:18.706Z] {"msg":"card_face.jpg loaded successfully."}
