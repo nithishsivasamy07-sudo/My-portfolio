@@ -228,9 +228,12 @@ export default function About() {
                 href="https://drive.google.com/file/d/1cFqZ0TY0U0I51K0Tchv8E4sbOv5yAZ9x/view?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Download Nithish's Resume CV"
                 style={{ textDecoration: "none" }}
               >
                 <button
+                  type="button"
+                  aria-label="Download Nithish's Resume CV"
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -262,6 +265,8 @@ export default function About() {
 
               {/* VIEW PROJECTS */}
               <button
+                type="button"
+                aria-label="View Nithish's Projects"
                 onClick={scrollToPortfolio}
                 style={{
                   display: "flex",
@@ -318,15 +323,15 @@ export default function About() {
                   background: "var(--bg-card)",
                 }}
               >
-                <div style={{ width: 240, height: 240, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--bg-card)", border: "1px solid rgba(255,255,255,0.1)" }}>
+                <div style={{ width: 240, height: 240, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--bg-card)", border: "1px solid rgba(255,255,255,0.1)", overflow: "hidden" }}>
                   <img 
                     src="/assets/profile.png" 
-                    alt="Logo" 
+                    alt="NS Logo" 
                     style={{
                       width: "100%",
                       height: "100%",
-                      objectFit: "contain",
-                      transform: "scale(1.15)"
+                      objectFit: "cover",
+                      borderRadius: "50%",
                     }}
                   />
                 </div>
@@ -351,6 +356,16 @@ export default function About() {
           {stats.map((item, i) => (
             <motion.div
               key={i}
+              role="button"
+              tabIndex={0}
+              aria-label={`View portfolio section - ${item.value} ${item.title}`}
+              onClick={scrollToPortfolio}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  scrollToPortfolio()
+                }
+              }}
               variants={pop}
               whileHover={{ scale: 1.03 }}
               style={{
@@ -399,12 +414,10 @@ export default function About() {
               </div>
 
               <div
-                onClick={scrollToPortfolio}
                 style={{
                   position: "absolute",
                   bottom: 14,
                   right: 14,
-                  cursor: "pointer",
                 }}
               >
                 <ArrowUpRight size={15} />

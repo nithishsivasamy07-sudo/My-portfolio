@@ -229,3 +229,65 @@
 [2026-07-21T08:36:35.084Z] {"msg":"card_face.jpg loaded successfully."}
 [2026-07-21T08:36:35.112Z] {"msg":"card_face.jpg loaded successfully."}
 [2026-07-21T09:00:26.146Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:11:52.260Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:11:52.315Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:11:52.355Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T13:11:52.380Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T13:15:17.823Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:15:17.859Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:15:17.971Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T13:15:17.997Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T13:16:12.052Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:16:12.082Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:16:12.171Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T13:16:12.191Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T13:23:23.889Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:23:23.921Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:23:24.006Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T13:23:24.029Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T13:35:06.859Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:35:06.889Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:35:06.982Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T13:35:07.007Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T13:44:08.288Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:44:08.326Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:44:08.361Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T13:44:08.385Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T13:58:06.844Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:58:06.946Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T13:58:06.977Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T13:58:07.007Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T14:02:51.297Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T14:02:51.336Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-21T14:02:51.488Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-21T14:02:51.511Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-22T06:37:02.805Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-22T06:37:02.848Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-22T06:37:04.424Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-22T06:37:04.448Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-22T06:38:23.466Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-22T06:38:23.498Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-22T06:38:23.520Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-22T06:38:23.543Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-22T06:38:50.472Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-22T06:38:50.508Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-22T06:38:50.620Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-22T06:38:50.640Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-22T06:47:56.748Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-22T06:47:57.266Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-22T06:53:31.397Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-22T06:53:31.427Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-22T06:53:31.624Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-22T06:53:31.649Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-22T06:54:35.796Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-22T06:54:35.829Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-22T06:54:35.953Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-22T06:54:35.975Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T08:06:29.659Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T08:06:29.764Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T08:06:31.160Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T08:06:31.186Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T08:06:38.867Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T08:06:38.902Z] {"msg":"Successfully bound CanvasTexture to GLTF material."}
+[2026-07-23T08:06:39.031Z] {"msg":"card_face.jpg loaded successfully."}
+[2026-07-23T08:06:39.057Z] {"msg":"card_face.jpg loaded successfully."}

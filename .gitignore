@@ -1,28 +1,29 @@
 # dependencies
-/node_modules
-/.pnp
+node_modules/
+.pnp
 .pnp.*
 
 # testing
-/coverage
+coverage/
 
-# next.js
-/.next/
-/out/
-
-# production
-/build
+# build outputs
+.next/
+out/
+build/
+dist/
+.cache/
 
 # misc
 .DS_Store
 *.pem
 *.log
 
-# local env files
-.env*.local
+# environment variables & secrets
+.env
+.env.*
 
 # vercel
-.vercel
+.vercel/
 
 # typescript
 *.tsbuildinfo

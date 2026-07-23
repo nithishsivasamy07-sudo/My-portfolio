@@ -49,6 +49,8 @@ export default function PortfolioCard({
         {image ? (
           <img
             src={image}
+            alt={title}
+            loading="lazy"
             className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
           />
         ) : (
@@ -69,6 +71,8 @@ export default function PortfolioCard({
           <a
             href={live_url}
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View live demo for ${title}`}
             className="flex items-center gap-2 text-[13px] text-white/70 hover:text-white transition-all"
           >
             Live Demo
@@ -82,6 +86,8 @@ export default function PortfolioCard({
 
         {id && (
           <button
+            type="button"
+            aria-label={`View project details for ${title}`}
             onClick={() =>
               router.push(`/portfolio/${id}`)
             }

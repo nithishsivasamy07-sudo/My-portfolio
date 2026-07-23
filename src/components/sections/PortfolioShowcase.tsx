@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   X,
@@ -37,6 +37,16 @@ export default function PortfolioShowcase() {
   const [showAllProjects, setShowAllProjects] =
     useState(false)
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && previewOpen) {
+        setPreviewOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [previewOpen])
+
   const displayedProjects = showAllProjects
     ? projects
     : projects.slice(0, 3)
@@ -51,8 +61,13 @@ export default function PortfolioShowcase() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[999] bg-black/90 backdrop-blur-md flex items-center justify-center px-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Certificate Image Preview"
           >
             <button
+              type="button"
+              aria-label="Close image preview"
               onClick={() => setPreviewOpen(false)}
               className="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition"
             >
@@ -74,6 +89,7 @@ export default function PortfolioShowcase() {
               }}
               transition={{ duration: 0.35 }}
               src={previewImage}
+              alt="Certificate full view"
               className="max-w-[88vw] max-h-[88vh] rounded-3xl object-contain"
             />
           </motion.div>
@@ -103,7 +119,11 @@ export default function PortfolioShowcase() {
 
         {/* TAB */}
         <div className="flex justify-center mb-10">
-          <div className="w-full max-w-3xl rounded-full border border-white/10 bg-white/5 p-2 flex gap-2 backdrop-blur-xl">
+          <div
+            role="tablist"
+            aria-label="Portfolio content filter"
+            className="w-full max-w-3xl rounded-full border border-white/10 bg-white/5 p-2 flex gap-2 backdrop-blur-xl"
+          >
             {[
               'projects',
               'certificates',
@@ -112,6 +132,9 @@ export default function PortfolioShowcase() {
               <button
                 suppressHydrationWarning
                 key={tab}
+                role="tab"
+                aria-selected={activeTab === tab}
+                aria-controls={`${tab}-panel`}
                 onClick={() => {
                   setActiveTab(tab)
 
@@ -280,6 +303,9 @@ export default function PortfolioShowcase() {
                   certificates.map((item, i) => (
                     <motion.div
                       key={item.id}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`View certificate: ${item.title}`}
                       initial={{
                         opacity: 0,
                         y: 25,
@@ -301,11 +327,19 @@ export default function PortfolioShowcase() {
                         )
                         setPreviewOpen(true)
                       }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          setPreviewImage(item.full_image_url || item.image_url)
+                          setPreviewOpen(true)
+                        }
+                      }}
                       className="group cursor-pointer rounded-[26px] border border-white/10 bg-white/5 p-4 backdrop-blur-xl"
                     >
                       <div className="relative rounded-2xl overflow-hidden border border-white/10 h-56 flex items-end justify-center pb-6">
                         <img
                           src={item.image_url}
+                          alt={item.title}
                           className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent pointer-events-none" />

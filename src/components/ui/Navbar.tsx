@@ -159,11 +159,12 @@ export default function Navbar() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <img 
             src="/logo.png" 
-            alt="Logo" 
+            alt="Nithish S Portfolio Logo" 
             style={{ 
               width: 36, 
               height: 36, 
-              objectFit: 'contain',
+              borderRadius: '50%',
+              objectFit: 'cover',
               transform: 'scale(1.15)'
             }} 
           />
@@ -227,21 +228,32 @@ export default function Navbar() {
           </div>
         )}
 
-        {isMobile && (
-          <div
+          <button
+            type="button"
+            role="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded={open}
             onClick={() => setOpen(!open)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                setOpen(!open)
+              }
+            }}
             style={{
               display: 'flex',
               flexDirection: 'column',
               gap: 4,
               cursor: 'pointer',
+              background: 'transparent',
+              border: 'none',
+              padding: 6,
             }}
           >
             <span style={{ width: 20, height: 2, background: 'white' }} />
             <span style={{ width: 20, height: 2, background: 'white' }} />
             <span style={{ width: 20, height: 2, background: 'white' }} />
-          </div>
-        )}
+          </button>
       </div>
 
       {isMobile && open && (

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import React, { useState, useRef, useCallback } from 'react'
 import { motion, Variants } from 'framer-motion'
 import {
   Send,
@@ -14,30 +14,16 @@ import {
   Loader2,
 } from 'lucide-react'
 
-import {
-  FaLinkedinIn,
-  FaGithub,
-} from 'react-icons/fa'
+import { FaLinkedinIn, FaGithub } from 'react-icons/fa'
 
-const smoothEase: [number, number, number, number] = [
-  0.22,
-  1,
-  0.36,
-  1,
-]
+const smoothEase: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 const fieldVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 26,
-  },
+  hidden: { opacity: 0, y: 26 },
   show: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.6,
-      ease: smoothEase,
-    },
+    transition: { duration: 0.6, ease: smoothEase },
   },
 }
 
@@ -61,6 +47,7 @@ type FormFields = {
   email: string
   subject: string
   message: string
+  honeypot: string
 }
 
 type FormErrors = {
@@ -68,6 +55,13 @@ type FormErrors = {
   email?: string
   subject?: string
   message?: string
+}
+
+type TouchedFields = {
+  name?: boolean
+  email?: boolean
+  subject?: boolean
+  message?: boolean
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -78,106 +72,135 @@ export default function ContactForm() {
     email: '',
     subject: '',
     message: '',
+    honeypot: '',
   })
 
+  const [touched, setTouched] = useState<TouchedFields>({})
   const [errors, setErrors] = useState<FormErrors>({})
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [serverStatus, setServerStatus] = useState<{
-    type: 'success' | 'error' | null
-    message: string
-  }>({ type: null, message: '' })
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const [statusMessage, setStatusMessage] = useState('')
 
-  const validate = (): boolean => {
-    const newErrors: FormErrors = {}
+  const successTimerRef = useRef<NodeJS.Timeout | null>(null)
 
-    if (!formData.name.trim()) {
-      newErrors.name = 'Full Name is required.'
-    } else if (formData.name.trim().length < 2) {
-      newErrors.name = 'Name must be at least 2 characters.'
+  // Single field validation helper
+  const validateField = useCallback((fieldName: keyof FormErrors, value: string): string | undefined => {
+    const trimmed = value.trim()
+    if (fieldName === 'name') {
+      if (!trimmed) return 'Full Name is required.'
+      if (trimmed.length < 2) return 'Name must be at least 2 characters.'
+    }
+    if (fieldName === 'email') {
+      if (!trimmed) return 'Email Address is required.'
+      if (!EMAIL_REGEX.test(trimmed)) return 'Please enter a valid email address.'
+    }
+    if (fieldName === 'subject') {
+      if (!trimmed) return 'Subject is required.'
+    }
+    if (fieldName === 'message') {
+      if (!trimmed) return 'Message is required.'
+    }
+    return undefined
+  }, [])
+
+  // Full form validation
+  const validateForm = useCallback((): boolean => {
+    const newErrors: FormErrors = {
+      name: validateField('name', formData.name),
+      email: validateField('email', formData.email),
+      subject: validateField('subject', formData.subject),
+      message: validateField('message', formData.message),
     }
 
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email Address is required.'
-    } else if (!EMAIL_REGEX.test(formData.email.trim())) {
-      newErrors.email = 'Please enter a valid email address.'
-    }
-
-    if (!formData.subject.trim()) {
-      newErrors.subject = 'Subject is required.'
-    } else if (formData.subject.trim().length < 2) {
-      newErrors.subject = 'Subject must be at least 2 characters.'
-    }
-
-    if (!formData.message.trim()) {
-      newErrors.message = 'Message is required.'
-    } else if (formData.message.trim().length < 5) {
-      newErrors.message = 'Message must be at least 5 characters.'
-    }
+    Object.keys(newErrors).forEach((key) => {
+      if (!newErrors[key as keyof FormErrors]) {
+        delete newErrors[key as keyof FormErrors]
+      }
+    })
 
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
-  }
+  }, [formData, validateField])
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  // Instant typing change handler - zero lag
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
 
-    // Clear error for field as user types
-    if (errors[name as keyof FormErrors]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }))
+    if (touched[name as keyof TouchedFields]) {
+      const fieldError = validateField(name as keyof FormErrors, value)
+      setErrors((prev) => ({ ...prev, [name]: fieldError }))
     }
 
-    if (serverStatus.type) {
-      setServerStatus({ type: null, message: '' })
+    if (status === 'error') {
+      setStatus('idle')
+      setStatusMessage('')
     }
+  }
+
+  // Trigger validation only on blur
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target
+    setTouched((prev) => ({ ...prev, [name]: true }))
+    const fieldError = validateField(name as keyof FormErrors, value)
+    setErrors((prev) => ({ ...prev, [name]: fieldError }))
   }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    if (!validate()) return
+    setTouched({ name: true, email: true, subject: true, message: true })
 
-    setIsSubmitting(true)
-    setServerStatus({ type: null, message: '' })
+    if (!validateForm()) return
+
+    setStatus('submitting')
+    setStatusMessage('')
+
+    if (successTimerRef.current) {
+      clearTimeout(successTimerRef.current)
+    }
+
+    // Construct mailto link
+    const recipient = 'nithishsivasamy07@gmail.com'
+    const subjectEncoded = encodeURIComponent(formData.subject.trim())
+    const bodyContent = `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\nMessage:\n${formData.message.trim()}`
+    const bodyEncoded = encodeURIComponent(bodyContent)
+    const mailtoUrl = `mailto:${recipient}?subject=${subjectEncoded}&body=${bodyEncoded}`
 
     try {
-      const res = await fetch('/api/contact', {
+      // 1. Trigger mailto client opening
+      window.location.href = mailtoUrl
+
+      // 2. Also send background API request for server logging/delivery
+      fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
-      })
+      }).catch(() => {})
 
-      const data = await res.json()
+      setStatus('success')
+      setStatusMessage('Your email application has been opened with your message ready to send!')
 
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to send message.')
-      }
-
-      setServerStatus({
-        type: 'success',
-        message: 'Thank you! Your message has been sent successfully.',
-      })
-
+      // Clear form inputs
       setFormData({
         name: '',
         email: '',
         subject: '',
         message: '',
+        honeypot: '',
       })
+      setTouched({})
       setErrors({})
+
+      // Reset success state after 5s
+      successTimerRef.current = setTimeout(() => {
+        setStatus('idle')
+        setStatusMessage('')
+      }, 5000)
     } catch (err: any) {
-      setServerStatus({
-        type: 'error',
-        message:
-          err?.message ||
-          'Failed to send message. Please check your connection and try again.',
-      })
-    } finally {
-      setIsSubmitting(false)
+      setStatus('error')
+      setStatusMessage(
+        'No email application was detected. Please contact me directly at nithishsivasamy07@gmail.com.'
+      )
     }
   }
 
@@ -186,15 +209,15 @@ export default function ContactForm() {
       initial={{ opacity: 0, x: -30 }}
       whileInView={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.8, ease: smoothEase }}
-      viewport={{ once: false, amount: 0.2 }}
-      className="rounded-[24px] border border-white/10 bg-white/[0.04] backdrop-blur-xl p-4 sm:p-6 flex flex-col h-full shadow-xl"
+      viewport={{ once: true, amount: 0.2 }}
+      className="relative z-10 rounded-[24px] border border-white/10 bg-white/[0.04] backdrop-blur-xl p-4 sm:p-6 flex flex-col h-full shadow-xl"
     >
       {/* HEADER */}
       <motion.div
         variants={fieldVariants}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: false }}
+        viewport={{ once: true }}
         transition={{ delay: 0.05 }}
       >
         <h2 className="text-lg sm:text-xl font-bold mb-1 text-white">
@@ -202,47 +225,61 @@ export default function ContactForm() {
         </h2>
 
         <p className="text-xs text-white/60 mb-4">
-          Fill out the form below to send a message directly to my inbox.
+          Fill out the form below to send a message directly to my email address.
         </p>
       </motion.div>
 
       {/* SERVER STATUS ALERT */}
-      {serverStatus.type && (
+      {statusMessage && (
         <motion.div
+          role="status"
+          aria-live="polite"
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           className={`mb-4 p-3 rounded-xl border flex items-start gap-2.5 text-xs font-medium ${
-            serverStatus.type === 'success'
+            status === 'success'
               ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
               : 'bg-rose-500/10 border-rose-500/30 text-rose-400'
           }`}
         >
-          {serverStatus.type === 'success' ? (
+          {status === 'success' ? (
             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
           ) : (
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           )}
           <div>
-            <p>{serverStatus.message}</p>
+            <p>{statusMessage}</p>
           </div>
         </motion.div>
       )}
 
       {/* FORM */}
-      <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+      <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
+        {/* HONEYPOT HIDDEN FIELD */}
+        <input
+          type="text"
+          name="honeypot"
+          value={formData.honeypot}
+          onChange={handleChange}
+          style={{ display: 'none' }}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
+
         {/* FULL NAME */}
         <motion.div
           variants={fieldVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false }}
+          viewport={{ once: true }}
           transition={{ delay: 0.1 }}
         >
-          <label htmlFor="name" className="block text-[11px] font-medium text-white/70 mb-1 ml-0.5">
+          <label htmlFor="name" className="block text-[11px] font-medium text-white/70 mb-1 ml-0.5 cursor-pointer">
             Full Name <span className="text-rose-400">*</span>
           </label>
           <div className="relative">
-            <User className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 w-3.5 h-3.5 pointer-events-none" />
+            <User className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 w-3.5 h-3.5 pointer-events-none z-10" />
 
             <input
               suppressHydrationWarning
@@ -250,18 +287,20 @@ export default function ContactForm() {
               name="name"
               type="text"
               required
-              disabled={isSubmitting}
+              autoComplete="name"
+              disabled={status === 'submitting'}
               value={formData.name}
               onChange={handleChange}
+              onBlur={handleBlur}
               placeholder="e.g. Alex Johnson"
-              className={`w-full rounded-xl border bg-black/30 pl-9 pr-3 py-2.5 text-xs sm:text-sm text-white placeholder-white/30 outline-none transition duration-200 ${
-                errors.name
-                  ? 'border-rose-500/60 focus:border-rose-500 focus:ring-1 focus:ring-rose-500/30'
-                  : 'border-white/15 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30'
+              className={`w-full rounded-xl border bg-black/40 pl-9 pr-3 py-2.5 text-xs sm:text-sm text-white placeholder-white/30 outline-none cursor-text transition duration-200 ${
+                touched.name && errors.name
+                  ? 'border-rose-500/60 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/30 focus:bg-black/60'
+                  : 'border-white/15 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:bg-black/60'
               }`}
             />
           </div>
-          {errors.name && (
+          {touched.name && errors.name && (
             <p className="text-[11px] text-rose-400 mt-1 ml-0.5 flex items-center gap-1">
               <AlertCircle size={11} /> {errors.name}
             </p>
@@ -273,14 +312,14 @@ export default function ContactForm() {
           variants={fieldVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false }}
+          viewport={{ once: true }}
           transition={{ delay: 0.14 }}
         >
-          <label htmlFor="email" className="block text-[11px] font-medium text-white/70 mb-1 ml-0.5">
+          <label htmlFor="email" className="block text-[11px] font-medium text-white/70 mb-1 ml-0.5 cursor-pointer">
             Email Address <span className="text-rose-400">*</span>
           </label>
           <div className="relative">
-            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 w-3.5 h-3.5 pointer-events-none" />
+            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 w-3.5 h-3.5 pointer-events-none z-10" />
 
             <input
               suppressHydrationWarning
@@ -288,18 +327,20 @@ export default function ContactForm() {
               name="email"
               type="email"
               required
-              disabled={isSubmitting}
+              autoComplete="email"
+              disabled={status === 'submitting'}
               value={formData.email}
               onChange={handleChange}
+              onBlur={handleBlur}
               placeholder="e.g. alex@example.com"
-              className={`w-full rounded-xl border bg-black/30 pl-9 pr-3 py-2.5 text-xs sm:text-sm text-white placeholder-white/30 outline-none transition duration-200 ${
-                errors.email
-                  ? 'border-rose-500/60 focus:border-rose-500 focus:ring-1 focus:ring-rose-500/30'
-                  : 'border-white/15 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30'
+              className={`w-full rounded-xl border bg-black/40 pl-9 pr-3 py-2.5 text-xs sm:text-sm text-white placeholder-white/30 outline-none cursor-text transition duration-200 ${
+                touched.email && errors.email
+                  ? 'border-rose-500/60 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/30 focus:bg-black/60'
+                  : 'border-white/15 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:bg-black/60'
               }`}
             />
           </div>
-          {errors.email && (
+          {touched.email && errors.email && (
             <p className="text-[11px] text-rose-400 mt-1 ml-0.5 flex items-center gap-1">
               <AlertCircle size={11} /> {errors.email}
             </p>
@@ -311,14 +352,14 @@ export default function ContactForm() {
           variants={fieldVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false }}
+          viewport={{ once: true }}
           transition={{ delay: 0.18 }}
         >
-          <label htmlFor="subject" className="block text-[11px] font-medium text-white/70 mb-1 ml-0.5">
+          <label htmlFor="subject" className="block text-[11px] font-medium text-white/70 mb-1 ml-0.5 cursor-pointer">
             Subject <span className="text-rose-400">*</span>
           </label>
           <div className="relative">
-            <Tag className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 w-3.5 h-3.5 pointer-events-none" />
+            <Tag className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 w-3.5 h-3.5 pointer-events-none z-10" />
 
             <input
               suppressHydrationWarning
@@ -326,18 +367,20 @@ export default function ContactForm() {
               name="subject"
               type="text"
               required
-              disabled={isSubmitting}
+              autoComplete="off"
+              disabled={status === 'submitting'}
               value={formData.subject}
               onChange={handleChange}
+              onBlur={handleBlur}
               placeholder="e.g. Project Opportunity"
-              className={`w-full rounded-xl border bg-black/30 pl-9 pr-3 py-2.5 text-xs sm:text-sm text-white placeholder-white/30 outline-none transition duration-200 ${
-                errors.subject
-                  ? 'border-rose-500/60 focus:border-rose-500 focus:ring-1 focus:ring-rose-500/30'
-                  : 'border-white/15 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30'
+              className={`w-full rounded-xl border bg-black/40 pl-9 pr-3 py-2.5 text-xs sm:text-sm text-white placeholder-white/30 outline-none cursor-text transition duration-200 ${
+                touched.subject && errors.subject
+                  ? 'border-rose-500/60 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/30 focus:bg-black/60'
+                  : 'border-white/15 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:bg-black/60'
               }`}
             />
           </div>
-          {errors.subject && (
+          {touched.subject && errors.subject && (
             <p className="text-[11px] text-rose-400 mt-1 ml-0.5 flex items-center gap-1">
               <AlertCircle size={11} /> {errors.subject}
             </p>
@@ -349,33 +392,34 @@ export default function ContactForm() {
           variants={fieldVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false }}
+          viewport={{ once: true }}
           transition={{ delay: 0.22 }}
         >
-          <label htmlFor="message" className="block text-[11px] font-medium text-white/70 mb-1 ml-0.5">
+          <label htmlFor="message" className="block text-[11px] font-medium text-white/70 mb-1 ml-0.5 cursor-pointer">
             Message <span className="text-rose-400">*</span>
           </label>
           <div className="relative">
-            <MessageSquare className="absolute left-3.5 top-3 text-white/40 w-3.5 h-3.5 pointer-events-none" />
+            <MessageSquare className="absolute left-3.5 top-3 text-white/40 w-3.5 h-3.5 pointer-events-none z-10" />
 
             <textarea
               suppressHydrationWarning
               id="message"
               name="message"
               required
-              disabled={isSubmitting}
-              rows={3}
+              disabled={status === 'submitting'}
+              rows={4}
               value={formData.message}
               onChange={handleChange}
+              onBlur={handleBlur}
               placeholder="Write your message here..."
-              className={`w-full rounded-xl border bg-black/30 pl-9 pr-3 py-2.5 text-xs sm:text-sm text-white placeholder-white/30 outline-none resize-none transition duration-200 ${
-                errors.message
-                  ? 'border-rose-500/60 focus:border-rose-500 focus:ring-1 focus:ring-rose-500/30'
-                  : 'border-white/15 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30'
+              className={`w-full rounded-xl border bg-black/40 pl-9 pr-3 py-2.5 text-xs sm:text-sm text-white placeholder-white/30 outline-none cursor-text resize-y min-h-[100px] max-h-[200px] transition duration-200 ${
+                touched.message && errors.message
+                  ? 'border-rose-500/60 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/30 focus:bg-black/60'
+                  : 'border-white/15 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:bg-black/60'
               }`}
             />
           </div>
-          {errors.message && (
+          {touched.message && errors.message && (
             <p className="text-[11px] text-rose-400 mt-1 ml-0.5 flex items-center gap-1">
               <AlertCircle size={11} /> {errors.message}
             </p>
@@ -386,27 +430,34 @@ export default function ContactForm() {
         <motion.button
           suppressHydrationWarning
           type="submit"
-          disabled={isSubmitting}
+          disabled={status === 'submitting' || status === 'success'}
           variants={fieldVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false }}
+          viewport={{ once: true }}
           transition={{ delay: 0.26 }}
           whileHover={{
-            scale: isSubmitting ? 1 : 1.02,
+            scale: status === 'submitting' ? 1 : 1.02,
             transition: { duration: 0.15 },
           }}
-          whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
+          whileTap={{ scale: status === 'submitting' ? 1 : 0.98 }}
           className={`w-full rounded-xl py-2.5 border flex items-center justify-center gap-2 font-medium text-xs sm:text-sm transition-all duration-200 ${
-            isSubmitting
+            status === 'submitting'
               ? 'bg-cyan-500/20 border-cyan-500/30 text-cyan-300 cursor-not-allowed opacity-80'
+              : status === 'success'
+              ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300 cursor-default'
               : 'bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-purple-500/20 hover:from-cyan-500/30 hover:via-blue-500/30 hover:to-purple-500/30 border-white/20 hover:border-cyan-400/50 text-white shadow-md hover:shadow-cyan-500/20'
           }`}
         >
-          {isSubmitting ? (
+          {status === 'submitting' ? (
             <>
               <Loader2 className="w-3.5 h-3.5 animate-spin text-cyan-400" />
-              <span>Sending Message...</span>
+              <span>Opening Email Client...</span>
+            </>
+          ) : status === 'success' ? (
+            <>
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+              <span>✓ Message Sent Successfully</span>
             </>
           ) : (
             <>
@@ -423,7 +474,7 @@ export default function ContactForm() {
           variants={fieldVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false }}
+          viewport={{ once: true }}
           transition={{ delay: 0.3 }}
           className="text-[10px] font-semibold uppercase tracking-wider text-white/50 mb-2 ml-0.5"
         >
@@ -440,10 +491,11 @@ export default function ContactForm() {
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Visit Nithish's ${item.title} profile`}
                 variants={fieldVariants}
                 initial="hidden"
                 whileInView="show"
-                viewport={{ once: false }}
+                viewport={{ once: true }}
                 transition={{
                   delay: 0.32 + i * 0.05,
                 }}

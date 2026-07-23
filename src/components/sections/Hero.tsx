@@ -263,71 +263,53 @@ export default function Hero({ showApp }: HeroProps) {
       {/* SCROLL INDICATOR */}
       <motion.div
         initial={false}
-        animate={startAnim ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+        animate={
+          startAnim
+            ? { opacity: 1, y: 0 }
+            : { opacity: 0, y: 40 }
+        }
         transition={{
           duration: 0.9,
           delay: 1.2,
           ease: [0.22, 1, 0.36, 1],
         }}
-        style={{
-          position: "absolute",
-          bottom: 38,
-          left: "50%",
-          transform: "translateX(-50%)",
-          zIndex: 20,
-          pointerEvents: "none",
-        }}
+        aria-hidden="true"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 pointer-events-none w-full flex justify-center"
       >
-        {/* SCROLL INDICATOR */}
-<motion.div
-  initial={false}
-  animate={
-    startAnim
-      ? { opacity: 1, y: 0 }
-      : { opacity: 0, y: 40 }
-  }
-  transition={{
-    duration: 0.9,
-    delay: 1.2,
-    ease: [0.22, 1, 0.36, 1],
-  }}
-  className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none w-full flex justify-center"
->
-  <motion.div
-    animate={{
-      y: [0, 6, 0],
-      opacity: [1, 0.65, 1],
-    }}
-    transition={{
-      duration: 1.4,
-      repeat: Infinity,
-      ease: 'easeInOut',
-    }}
-    className="flex items-center justify-center gap-2"
-  >
-    <span
-      style={{
-        fontFamily: "'DM Mono', monospace",
-        fontSize: 11,
-        letterSpacing: '0.2em',
-        textTransform: 'uppercase',
-        color: 'var(--text-muted)',
-      }}
-    >
-      Scroll
-    </span>
+        <motion.div
+          animate={{
+            y: [0, 6, 0],
+            opacity: [1, 0.65, 1],
+          }}
+          transition={{
+            duration: 1.4,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+          className="flex items-center justify-center gap-2"
+        >
+          <span
+            style={{
+              fontFamily: "'DM Mono', monospace",
+              fontSize: 11,
+              letterSpacing: '0.2em',
+              textTransform: 'uppercase',
+              color: 'var(--text-muted)',
+            }}
+          >
+            Scroll
+          </span>
 
-    <span
-      style={{
-        fontSize: 16,
-        color: 'var(--text-secondary)',
-        lineHeight: 1,
-      }}
-    >
-      ↓
-    </span>
-  </motion.div>
-</motion.div>
+          <span
+            style={{
+              fontSize: 16,
+              color: 'var(--text-secondary)',
+              lineHeight: 1,
+            }}
+          >
+            ↓
+          </span>
+        </motion.div>
       </motion.div>
     </section>
   );

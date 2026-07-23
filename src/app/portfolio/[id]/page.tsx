@@ -42,6 +42,16 @@ export default function PortfolioDetailPage() {
     fetchProject()
   }, [])
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && previewOpen) {
+        setPreviewOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [previewOpen])
+
   const fetchProject = async () => {
     const projects = await fetchProjects();
     const data = projects.find((p) => p.id.toString() === id);
@@ -95,8 +105,13 @@ export default function PortfolioDetailPage() {
               ease: [0.22, 1, 0.36, 1],
             }}
             className="fixed inset-0 z-[999] bg-black/95 backdrop-blur-xl flex items-center justify-center"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Full size project image preview"
           >
             <button
+              type="button"
+              aria-label="Close project image modal"
               onClick={() => setPreviewOpen(false)}
               className="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 flex items-center justify-center"
             >
@@ -105,6 +120,8 @@ export default function PortfolioDetailPage() {
 
             {currentImage > 0 && (
               <button
+                type="button"
+                aria-label="Previous project image"
                 onClick={prevImage}
                 className="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 flex items-center justify-center"
               >
@@ -122,11 +139,14 @@ export default function PortfolioDetailPage() {
                 ease: [0.22, 1, 0.36, 1],
               }}
               src={galleryImages[currentImage]}
+              alt={`${project.title || 'Project'} screenshot ${currentImage + 1}`}
               className="max-w-[85vw] max-h-[80vh] rounded-3xl object-contain"
             />
 
             {currentImage < galleryImages.length - 1 && (
               <button
+                type="button"
+                aria-label="Next project image"
                 onClick={nextImage}
                 className="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 flex items-center justify-center"
               >
@@ -272,6 +292,8 @@ export default function PortfolioDetailPage() {
                 <a
                   href={project.live_url}
                   target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View live demo of ${project.title}`}
                   className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-br from-[#111] to-[#181818] border border-white/10 hover:bg-white/5 hover:border-white/20 transition-all duration-300 text-sm"
                 >
                   <ExternalLink size={14} />
@@ -288,6 +310,8 @@ export default function PortfolioDetailPage() {
                 <a
                   href={project.github_url}
                   target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${project.title} source code on GitHub`}
                   className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-br from-[#111] to-[#181818] border border-white/10 hover:bg-white/5 hover:border-white/20 transition-all duration-300 text-sm"
                 >
                   <GitBranch size={14} />

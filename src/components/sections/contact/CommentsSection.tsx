@@ -73,8 +73,8 @@ export default function CommentsSection() {
         duration: 0.8,
         ease: smoothEase,
       }}
-      viewport={{ once: false, amount: 0.2 }}
-      className="rounded-[24px] border border-white/10 bg-white/5 backdrop-blur-xl p-4 sm:p-6 h-full flex flex-col justify-between shadow-xl"
+      viewport={{ once: true, amount: 0.2 }}
+      className="relative z-10 rounded-[24px] border border-white/10 bg-white/5 backdrop-blur-xl p-4 sm:p-6 h-full flex flex-col justify-between shadow-xl"
     >
       {/* HEADER */}
       <div className="mb-4">
@@ -92,26 +92,30 @@ export default function CommentsSection() {
         variants={containerVariants}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: false }}
+        viewport={{ once: true }}
         className="space-y-3 mb-4"
       >
         <motion.input
           suppressHydrationWarning
+          id="comment-name"
+          aria-label="Your Name"
           variants={itemVariants}
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Your Name"
-          className="w-full rounded-xl border border-white/15 bg-black/30 px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition"
+          className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-white/30 outline-none cursor-text focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:bg-black/60 transition"
         />
 
         <motion.textarea
           suppressHydrationWarning
+          id="comment-text"
+          aria-label="Your Comment"
           variants={itemVariants}
           rows={3}
           value={comment}
           onChange={(e) => setComment(e.target.value)}
           placeholder="Your Comment"
-          className="w-full rounded-xl border border-white/15 bg-black/30 px-3.5 py-2.5 text-xs sm:text-sm outline-none resize-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition"
+          className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-white/30 outline-none cursor-text resize-y min-h-[80px] max-h-[160px] focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:bg-black/60 transition"
         />
 
         <motion.label
@@ -128,6 +132,7 @@ export default function CommentsSection() {
             hidden
             type="file"
             accept="image/*"
+            aria-label="Upload image attachment for comment"
             onChange={handleImage}
           />
         </motion.label>
@@ -139,7 +144,7 @@ export default function CommentsSection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               src={preview}
-              alt="Preview"
+              alt="Comment image attachment preview"
               className="rounded-xl h-28 w-full object-cover border border-white/10"
             />
           )}
@@ -147,6 +152,8 @@ export default function CommentsSection() {
 
         <motion.button
           suppressHydrationWarning
+          type="button"
+          aria-label="Post Comment"
           variants={itemVariants}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
@@ -236,6 +243,8 @@ export default function CommentsSection() {
                   </div>
 
                   <button
+                    type="button"
+                    aria-label={`Like comment by ${item.name}`}
                     onClick={() =>
                       likeComment(item.id, item.likes)
                     }
