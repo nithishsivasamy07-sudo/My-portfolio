@@ -225,7 +225,7 @@ export default function About() {
             >
               {/* DOWNLOAD CV */}
               <a
-                href="https://drive.google.com/file/d/1cFqZ0TY0U0I51K0Tchv8E4sbOv5yAZ9x/view?usp=drive_link"
+                href="/Nithish_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Download Nithish's Resume CV"
