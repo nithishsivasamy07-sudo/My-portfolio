@@ -281,6 +281,7 @@ The easiest way to deploy Next.js is via the [Vercel Platform](https://vercel.co
 * **Nithish S** — BE AIML Student at V.S.B. Engineering College
 * **LinkedIn:** [@nithish-sivasamy](https://www.linkedin.com/in/nithish-sivasamy/)
 * **GitHub:** [@nithishsivasamy07-sudo](https://github.com/nithishsivasamy07-sudo)
+* **portfolio:** [@nithish-2fuu.onrender.com/](https://nithish-2fuu.onrender.com/)
 
 ---
 
